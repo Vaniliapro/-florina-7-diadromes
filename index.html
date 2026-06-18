@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Η Φλώρινα σε 7 Διαδρομές</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+  :root {
+    --cream: #F7F3EC;
+    --dark: #1C1C1C;
+    --brown: #6B4226;
+    --gold: #C9A84C;
+    --rust: #B85C38;
+    --muted: #7A7060;
+    --white: #FFFFFF;
+    --route1: #6B4226;
+    --route2: #5C4033;
+    --route3: #3D3028;
+    --route4: #2D6A4F;
+    --route5: #7B2D2D;
+    --route6: #8B6914;
+    --route7: #2C5F8A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('img_sakoulevas.webp') center/cover no-repeat;
+    opacity: 0.3;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 550px;
+    margin: 0 auto 1.5rem;
+  }
+  .hero-meta {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 2.5rem;
+    line-height: 1.9;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 0.85rem 2.5rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #b8913f; }
+
+  /* INTRO */
+  .intro {
+    max-width: 720px;
+    margin: 5rem auto;
+    padding: 0 2rem;
+    text-align: center;
+  }
+  .intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    margin-bottom: 1rem;
+    color: var(--brown);
+  }
+  .intro p { color: var(--muted); }
+
+  /* MAP */
+  .map-section {
+    max-width: 1000px;
+    margin: 0 auto 5rem;
+    padding: 0 2rem;
+  }
+  .map-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: var(--brown);
+    text-align: center;
+  }
+  .map-section p { text-align: center; color: var(--muted); margin-bottom: 1.5rem; }
+  .map-wrapper { border: 2px solid var(--gold); border-radius: 4px; overflow: hidden; }
+  .map-wrapper iframe { width: 100%; height: 500px; border: none; display: block; }
+
+  /* ROUTES NAV */
+  .routes-nav { background: var(--dark); padding: 2.5rem 2rem; text-align: center; }
+  .routes-nav h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .routes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .route-pill {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: opacity 0.2s;
+  }
+  .route-pill:hover { opacity: 0.8; }
+
+  /* ROUTE SECTION */
+  .route-section {
+    max-width: 900px;
+    margin: 5rem auto;
+    padding: 0 2rem;
+  }
+  .route-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid;
+  }
+  .route-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    line-height: 1;
+    font-weight: 700;
+    opacity: 0.18;
+    flex-shrink: 0;
+  }
+  .route-title-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.25rem;
+  }
+  .route-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .route-intro {
+    background: var(--white);
+    border-left: 4px solid;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 0 4px 4px 0;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* ROUTE IMAGE */
+  .route-image {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 2rem;
+    display: block;
+  }
+  .route-image-caption {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: -1.5rem;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  /* STOPS */
+  .stops-list { display: flex; flex-direction: column; gap: 2rem; }
+  .stop {
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  }
+  .stop-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.25rem;
+    color: var(--white);
+  }
+  .stop-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    opacity: 0.65;
+    flex-shrink: 0;
+  }
+  .stop-name { font-weight: 600; font-size: 0.98rem; }
+  .stop-body { padding: 1.25rem; }
+  .stop-body p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+
+  .stop-inner-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 3px;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .question-box {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 0.85rem 1rem;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 0.75rem;
+  }
+  .question-box .q-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .question-box p { color: var(--dark); font-size: 0.9rem; margin: 0; }
+
+  .mission-box {
+    background: #FFF8EC;
+    border: 1px solid #E8D8A0;
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+  }
+  .mission-box .m-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    color: var(--rust);
+    margin-bottom: 0.3rem;
+  }
+  .mission-box p { color: var(--dark); font-size: 0.9rem; margin: 0; }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid #D8D0C4;
+    margin: 4rem auto;
+    max-width: 200px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 2.5rem;
+    font-size: 0.82rem;
+    line-height: 2;
+  }
+  footer strong { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .route-header { flex-direction: column; gap: 0.5rem; }
+    .route-number { font-size: 2.5rem; }
+    .route-image { height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Ψηφιακός Οδηγός Εξερεύνησης · Δημοτικό Σχολείο</p>
+    <h1>Η Φλώρινα σε <span>7 Διαδρομές</span></h1>
+    <p class="hero-subtitle">Ένα e-book για μαθητές του Δημοτικού που εξερευνούν την πόλη τους μέσα από ιστορία, τέχνη και μνήμη.</p>
+    <p class="hero-meta">
+      Παλικρούση Ηλιάνα<br>
+      Πτυχιακή Εργασία · Παιδαγωγικό Τμήμα Δημοτικής Εκπαίδευσης<br>
+      Πανεπιστήμιο Δυτικής Μακεδονίας · 2026
+    </p>
+    <a href="#διαδρομες" class="btn-primary">Ξεκινάμε την εξερεύνηση</a>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <h2>Πώς να χρησιμοποιήσεις αυτόν τον οδηγό</h2>
+  <p>Κάθε διαδρομή έχει <strong>4–5 στάσεις</strong>. Σε κάθε στάση θα βρεις μια σύντομη ιστορία, μια <strong>ερώτηση παρατήρησης</strong> και μια <strong>μικρή αποστολή</strong>. Μπορείς να τον διαβάσεις στην τάξη, να τον πάρεις μαζί σου στην πόλη, ή να δημιουργήσεις τις δικές σου σελίδες.</p>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <h2>Ο Χάρτης των 7 Διαδρομών</h2>
+  <p>Όλες οι στάσεις σημειωμένες στον χάρτη της Φλώρινας.</p>
+  <div class="map-wrapper">
+    <iframe src="https://umap.openstreetmap.fr/el/map/20_636673#15/40.7798/21.4074" allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- ROUTES NAV -->
+<nav class="routes-nav" id="διαδρομες">
+  <h2>Επίλεξε Διαδρομή</h2>
+  <div class="routes-grid">
+    <a href="#route1" class="route-pill" style="background:var(--route1)">1. Στου λόφου τις ανηφοριές</a>
+    <a href="#route2" class="route-pill" style="background:var(--route2)">2. Οθωμανικά Κατάλοιπα</a>
+    <a href="#route3" class="route-pill" style="background:var(--route3)">3. Θολό τοπίο στον πάνω μαχαλά</a>
+    <a href="#route4" class="route-pill" style="background:var(--route4)">4. Εμπορική Καρδιά</a>
+    <a href="#route5" class="route-pill" style="background:var(--route5)">5. Στέκια των Καλλιτεχνών</a>
+    <a href="#route6" class="route-pill" style="background:var(--route6)">6. Ιστορίες της Φωτιάς</a>
+    <a href="#route7" class="route-pill" style="background:var(--route7)">7. Γεύσεις της Φλώρινας</a>
+  </div>
+</nav>
+
+<!-- ROUTE 1 -->
+<section class="route-section" id="route1">
+  <div class="route-header" style="border-color:var(--route1); color:var(--route1)">
+    <div class="route-number" style="color:var(--route1)">01</div>
+    <div class="route-title-block">
+      <div class="route-label" style="color:var(--route1)">Διαδρομή 1 · Αρχαιολογία</div>
+      <h2 style="color:var(--route1)">Στου λόφου τις ανηφοριές</h2>
+    </div>
+  </div>
+  <div class="route-intro" style="border-color:var(--route1)">
+    Ανεβαίνουμε στον λόφο του Αγίου Παντελεήμονα για να γνωρίσουμε την ελληνιστική πόλη της Φλώρινας — δρόμους, σπίτια και αντικείμενα από πριν 2.300 χρόνια.
+  </div>
+  <img src="img_lofos_xeimwnas.webp" alt="Μονοπάτι λόφου Αγίου Παντελεήμονα" class="route-image">
+  <p class="route-image-caption">Το μονοπάτι ανάβασης στον λόφο του Αγίου Παντελεήμονα</p>
+
+  <div class="stops-list">
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route1)">
+        <div class="stop-num">01</div>
+        <div class="stop-name">Αρχαιολογικό Μουσείο Φλώρινας</div>
+      </div>
+      <div class="stop-body">
+        <p>Πριν ανέβουμε στον λόφο, επισκεπτόμαστε το Μουσείο. Εδώ μπορούμε να δούμε αγγεία, εργαλεία και νομίσματα που βρέθηκαν στην ελληνιστική πόλη. Κάθε αντικείμενο μας λέει κάτι για τη ζωή των ανθρώπων εκείνης της εποχής.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Κοίτα τα αντικείμενα στο Μουσείο. Ποιο σου μοιάζει με κάτι που χρησιμοποιούμε και σήμερα; Τι νομίζεις ότι χρησίμευε;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Επίλεξε ένα αντικείμενο και ζωγράφισέ το. Γράψε από κάτω: «Αυτό είναι ένα _____ και χρησίμευε για _____».</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route1)">
+        <div class="stop-num">02</div>
+        <div class="stop-name">Αρχαιολογικός Χώρος — Ελληνιστική Πόλη</div>
+      </div>
+      <div class="stop-body">
+        <img src="img_arxaiologikos.jpg" alt="Αρχαιολογικός χώρος Φλώρινας" class="stop-inner-image">
+        <p>Ο αρχαιολογικός χώρος καλύπτει περίπου 8 στρέμματα. Μπορείς να δεις λιθόστρωτους δρόμους, οικοδομικά τετράγωνα και θεμέλια σπιτιών. Η πόλη ιδρύθηκε γύρω στο 352 π.Χ. — οι κάτοικοι διάλεξαν το ύψωμα για προστασία.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Γιατί νομίζεις ότι οι αρχαίοι κάτοικοι έχτισαν την πόλη τους πάνω στον λόφο και όχι στην πεδιάδα;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Κοίτα από τον λόφο προς την πόλη. Σημείωσε 3 πράγματα που βλέπεις από ψηλά. Πώς θα ένιωθε κάποιος που φύλαγε την πόλη εδώ πάνω;</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route1)">
+        <div class="stop-num">03</div>
+        <div class="stop-name">Οχυρωματικά Τοιχώματα</div>
+      </div>
+      <div class="stop-body">
+        <p>Τα τείχη της αρχαίας πόλης προστάτευαν τους κατοίκους. Παρατήρησε πώς είναι χτισμένα — τι υλικά χρησιμοποίησαν οι αρχαίοι;</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Αγγίζοντας τις πέτρες, σκέψου: πόσα χρόνια μπορεί να είναι εδώ; Ποιοι άλλοι τις έχουν αγγίξει πριν από σένα;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Φωτογράφισε μια λεπτομέρεια του τείχους. Γράψε μια λεζάντα: «Αυτή η πέτρα είναι ___ χρονών και ___».</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route1)">
+        <div class="stop-num">04</div>
+        <div class="stop-name">Αρχαία Νεκροταφεία</div>
+      </div>
+      <div class="stop-body">
+        <p>Στην αρχαιότητα, τα νεκροταφεία βρίσκονταν έξω από τα τείχη. Αυτό μας λέει πολλά για το πώς σκέφτονταν οι αρχαίοι για τη ζωή και τον θάνατο.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Γιατί νομίζεις ότι οι αρχαίοι έθαβαν τους νεκρούς τους έξω από την πόλη; Έχει αλλάξει αυτό σήμερα;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Σχεδίασε έναν απλό χάρτη της αρχαίας πόλης: βάλε τα τείχη, τα σπίτια, τους δρόμους και το νεκροταφείο στη σωστή θέση.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route1)">
+        <div class="stop-num">05</div>
+        <div class="stop-name">Θαλαμωτοί Τάφοι</div>
+      </div>
+      <div class="stop-body">
+        <p>Οι θαλαμωτοί τάφοι είναι ένα ιδιαίτερο είδος ταφής. Μέσα σε αυτούς βρέθηκαν κτερίσματα — αντικείμενα που έβαζαν μαζί με τον νεκρό.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Αν ζούσες στην αρχαία Φλώρινα, ποιο αντικείμενο θα ήθελες να έχεις μαζί σου; Γιατί;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή — Από το Εύρημα στην Ιστορία</div>
+          <p>Φτιάξε μια «κάρτα ευρήματος»: ζωγράφισε ένα αντικείμενο που βρέθηκε στους τάφους και γράψε μια μικρή ιστορία για τον άνθρωπο που το είχε.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ROUTE 2 -->
+<section class="route-section" id="route2">
+  <div class="route-header" style="border-color:var(--route2); color:var(--route2)">
+    <div class="route-number" style="color:var(--route2)">02</div>
+    <div class="route-title-block">
+      <div class="route-label" style="color:var(--route2)">Διαδρομή 2 · Οθωμανική Περίοδος</div>
+      <h2 style="color:var(--route2)">Οθωμανικά Κατάλοιπα</h2>
+    </div>
+  </div>
+  <div class="route-intro" style="border-color:var(--route2)">
+    Η Φλώρινα είχε κάποτε 7 τζαμιά, λουτρά και έναν μεγάλο πύργο με ρολόι. Σήμερα τα περισσότερα έχουν εξαφανιστεί. Ας ψάξουμε τα ίχνη τους.
+  </div>
+  <img src="img_minaras.jpg" alt="Μιναρές τζαμιού αγοράς Φλώρινας" class="route-image">
+  <p class="route-image-caption">Ο μιναρές του τζαμιού της αγοράς — το μοναδικό όρθιο οθωμανικό κατάλοιπο στη Φλώρινα</p>
+
+  <div class="stops-list">
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route2)">
+        <div class="stop-num">01</div>
+        <div class="stop-name">Τετράγωνος Πύργος — Το Ρολόι</div>
+      </div>
+      <div class="stop-body">
+        <p>Εδώ υπήρχε κάποτε ο Τετράγωνος Πύργος με το ρολόι — το σύμβολο της οθωμανικής Φλώρινας. Κατεδαφίστηκε το 1927. Το ρολόι χτυπούσε με το σύστημα «αλά τούρκα» — η πρώτη ώρα ήταν η ανατολή του ηλίου.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Κοίτα γύρω σου. Βλέπεις κάτι που να θυμίζει ότι κάποτε υπήρχε εδώ ένας μεγάλος πύργος;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή — Τότε και Τώρα</div>
+          <p>Φωτογράφισε αυτό που βλέπεις σήμερα. Βάλε δίπλα-δίπλα τη σημερινή φωτογραφία με μια παλιά εικόνα του Πύργου. Τι άλλαξε;</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route2)">
+        <div class="stop-num">02</div>
+        <div class="stop-name">Τζαμί Γιακούμ Μπέη</div>
+      </div>
+      <div class="stop-body">
+        <p>Ένα από τα επτά τζαμιά της οθωμανικής Φλώρινας. Τα τζαμιά ήταν χώροι λατρείας για τους μουσουλμάνους κατοίκους. Γύρω από κάθε τζαμί σχηματιζόταν μια γειτονιά.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Σήμερα η πόλη έχει εκκλησίες. Τι άλλαξε στη θρησκευτική ζωή της Φλώρινας μετά το 1912;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Σχεδίασε έναν χάρτη της παλιάς Φλώρινας με τα 7 τζαμιά. Σε ποια σημεία νομίζεις ότι βρίσκονταν;</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route2)">
+        <div class="stop-num">03</div>
+        <div class="stop-name">Μιναρές Τζαμιού Αγοράς</div>
+      </div>
+      <div class="stop-body">
+        <p>Αυτός ο μιναρές — κοντά στα Ελληνικά Ταχυδρομεία — είναι το <strong>μοναδικό όρθιο κατάλοιπο</strong> της μουσουλμανικής αρχιτεκτονικής στη Φλώρινα. Όλα τα άλλα τζαμιά κατεδαφίστηκαν.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Γιατί νομίζεις ότι αυτός ο μιναρές σώθηκε ενώ τα άλλα κτίρια χάθηκαν; Ποιος αποφασίζει τι διατηρούμε και τι κατεδαφίζουμε;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Φωτογράφισε τον μιναρέ και γράψε μια σύντομη «βιογραφία» του: πότε χτίστηκε, τι συνέβη γύρω του, πώς έχει επιζήσει ως σήμερα.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route2)">
+        <div class="stop-num">04</div>
+        <div class="stop-name">Οθωμανικό Λουτρό — Χαμάμ</div>
+      </div>
+      <div class="stop-body">
+        <img src="img_hamam.png" alt="Οθωμανικό Χαμάμ Φλώρινας" class="stop-inner-image">
+        <p>Το χαμάμ ήταν ο χώρος λουτρού και κοινωνικής συνάντησης στην οθωμανική πόλη. Οι άνθρωποι πήγαιναν εκεί όχι μόνο για να πλυθούν, αλλά και για να συναντηθούν και να μιλήσουν.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Ποιοι χώροι στη σημερινή πόλη έχουν παρόμοιο ρόλο — μέρη όπου οι άνθρωποι συναντιούνται και κάνουν παρέα;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Φτιάξε μια «κάρτα κτιρίου» για το Χαμάμ: όνομα, εποχή, χρήση τότε, χρήση σήμερα.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ROUTE 3 -->
+<section class="route-section" id="route3">
+  <div class="route-header" style="border-color:var(--route3); color:var(--route3)">
+    <div class="route-number" style="color:var(--route3)">03</div>
+    <div class="route-title-block">
+      <div class="route-label" style="color:var(--route3)">Διαδρομή 3 · Μνήμη</div>
+      <h2 style="color:var(--route3)">Θολό τοπίο στον πάνω μαχαλά</h2>
+    </div>
+  </div>
+  <div class="route-intro" style="border-color:var(--route3)">
+    Πριν από τον Δεύτερο Παγκόσμιο Πόλεμο, στη Φλώρινα ζούσαν περίπου 450 Εβραίοι κάτοικοι. Σήμερα σχεδόν κανένα ορατό ίχνος δεν έχει απομείνει. Ας θυμηθούμε μαζί.
+  </div>
+  <img src="img_jewish_school.png" alt="Εβραϊκό σχολείο Φλώρινας 1925" class="route-image">
+  <p class="route-image-caption">Το Εβραϊκό Σχολείο της Φλώρινας, Απρίλιος 1925 (Ecole Israelite de Florina)</p>
+
+  <div class="stops-list">
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route3)">
+        <div class="stop-num">01</div>
+        <div class="stop-name">Εβραϊκή Συνοικία — Πάνω Μαχαλάς</div>
+      </div>
+      <div class="stop-body">
+        <p>Εδώ ήταν η γειτονιά της εβραϊκής κοινότητας. Οι Εβραίοι της Φλώρινας είχαν σπίτια, καταστήματα, σχολείο και συναγωγή. Ζούσαν δίπλα-δίπλα με τους χριστιανούς κατοίκους.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Περπατώντας σε αυτή τη γειτονιά σήμερα, βλέπεις κάτι που να θυμίζει ότι κάποτε εδώ ζούσε μια εβραϊκή κοινότητα;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή — Λέξεις Μνήμης</div>
+          <p>Επίλεξε 5 λέξεις που συνδέεις με αυτή τη γειτονιά. Δημιούργησε μια μικρή ψηφιακή κάρτα με αυτές.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route3)">
+        <div class="stop-num">02</div>
+        <div class="stop-name">Εβραϊκή Συναγωγή — Οδός Αβέρωφ</div>
+      </div>
+      <div class="stop-body">
+        <p>Η συναγωγή βρισκόταν στη συμβολή Αβέρωφ και Γιαννιτσών, κοντά στον Σακουλέβα. Ήταν ο χώρος λατρείας και συνάντησης της κοινότητας. Σήμερα δεν υπάρχει πια.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Πώς μπορεί μια πόλη να θυμάται ανθρώπους που δεν ζουν πια εκεί; Ποιοι τρόποι υπάρχουν;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Εντόπισε στον χάρτη τη θέση της παλιάς συναγωγής. Σχεδίασε πώς φαντάζεσαι ότι ήταν.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route3)">
+        <div class="stop-num">03</div>
+        <div class="stop-name">Εμπορικά Μαγαζιά — Στοά Σπυράκη</div>
+      </div>
+      <div class="stop-body">
+        <p>Στην οδό Μεγάλου Αλεξάνδρου και τη Στοά Σπυράκη είχαν καταστήματα Εβραίοι έμποροι — υφασματέμποροι, ράφτες, αποικιακά. Η εμπορική τους δραστηριότητα ήταν σημαντικό κομμάτι της ζωής της πόλης.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Κοίτα τα σημερινά καταστήματα της οδού. Φαντάσου πώς ήταν πριν από 80 χρόνια. Τι έχει αλλάξει;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή — Χαρτογράφηση Απουσιών</div>
+          <p>Φτιάξε έναν μικρό «κατάλογο» φανταστικών παλιών καταστημάτων με ονόματα ιδιοκτητών και είδος εμπορίου.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route3)">
+        <div class="stop-num">04</div>
+        <div class="stop-name">Τόπος Μνήμης</div>
+      </div>
+      <div class="stop-body">
+        <p>Η μνήμη δεν χρειάζεται πάντα ένα κτίριο για να υπάρχει. Μπορεί να ζει σε ιστορίες, σε ονόματα, σε φωτογραφίες, σε βιβλία. Η μνήμη της εβραϊκής κοινότητας της Φλώρινας ζει σε εμάς που τη θυμόμαστε.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Τι σημαίνει για σένα να θυμάσαι κάτι ή κάποιον που δεν υπάρχει πια; Γιατί είναι σημαντικό;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή — Ψηφιακή Αφήγηση</div>
+          <p>Ηχογράφησε ένα μικρό διήγημα (1–2 λεπτά) σαν να είσαι ένας κάτοικος της εβραϊκής συνοικίας που περιγράφει μια συνηθισμένη μέρα στη Φλώρινα του 1940.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ROUTE 4 -->
+<section class="route-section" id="route4">
+  <div class="route-header" style="border-color:var(--route4); color:var(--route4)">
+    <div class="route-number" style="color:var(--route4)">04</div>
+    <div class="route-title-block">
+      <div class="route-label" style="color:var(--route4)">Διαδρομή 4 · Εμπόριο και Οικονομία</div>
+      <h2 style="color:var(--route4)">Στην εμπορική καρδιά της πόλης</h2>
+    </div>
+  </div>
+  <div class="route-intro" style="border-color:var(--route4)">
+    Από το παλιό υπαίθριο παζάρι στη σύγχρονη αγορά — ας ανακαλύψουμε πώς άλλαζε η οικονομική ζωή της Φλώρινας.
+  </div>
+  <img src="img_odos_megalou.jpg" alt="Οδός Μεγάλου Αλεξάνδρου παλιά" class="route-image">
+  <p class="route-image-caption">Η Οδός Μεγάλου Αλεξάνδρου (Rue Alexandre le Grand) — αρχές 20ού αιώνα</p>
+
+  <div class="stops-list">
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route4)">
+        <div class="stop-num">01</div>
+        <div class="stop-name">Παλιό Παζάρι — Πλατεία Ερμού</div>
+      </div>
+      <div class="stop-body">
+        <p>Εδώ γινόταν κάποτε η ανοιχτή αγορά — παζάρια ζώων, υπαίθριοι μικροπωλητές, φασαρία και ζωή. Η πλατεία ήταν το κέντρο της οικονομικής δραστηριότητας.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Πώς είναι σήμερα αυτό το σημείο; Τι έχει αλλάξει σε σχέση με ένα παλιό παζάρι;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Ζωγράφισε πώς φαντάζεσαι ότι ήταν το παζάρι πριν από 100 χρόνια. Ποιοι άνθρωποι ήταν εκεί; Τι πουλούσαν;</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route4)">
+        <div class="stop-num">02</div>
+        <div class="stop-name">Οδός Μεγάλου Αλεξάνδρου — Τσαρσί</div>
+      </div>
+      <div class="stop-body">
+        <p>Ο παραδοσιακός εμπορικός δρόμος της πόλης. Στα παλιά διώροφα κτίρια τα ισόγεια ήταν καταστήματα και οι όροφοι κατοικίες. Εδώ εργάζονταν αργυραμοιβοί, ράφτες, έμποροι αποικιακών.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Κοίτα τα κτίρια γύρω σου. Βλέπεις παλιές επιγραφές ή αρχιτεκτονικά στοιχεία που παραπέμπουν στο παρελθόν;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή — Οδηγός Επαγγελμάτων του Χθες</div>
+          <p>Επίλεξε ένα παλιό επάγγελμα. Φτιάξε μια φανταστική «διαφήμιση εποχής» για αυτό το κατάστημα.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route4)">
+        <div class="stop-num">03</div>
+        <div class="stop-name">Δημοτική Αγορά (1924)</div>
+      </div>
+      <div class="stop-body">
+        <img src="img_laografiko.jpg" alt="Λαογραφικό Μουσείο Φλώρινας" class="stop-inner-image">
+        <p>Το 1924 χτίστηκε η νέα στεγασμένη Δημοτική Αγορά — σύμβολο εκσυγχρονισμού. Από το άναρχο παζάρι στην οργανωμένη αγορά με υγειονομικούς κανόνες.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Γιατί νομίζεις ότι η πόλη αποφάσισε να χτίσει μια κλειστή αγορά; Ποια ήταν τα πλεονεκτήματα;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Σύγκρινε τη Δημοτική Αγορά του 1924 με μια σύγχρονη αγορά. Τι είναι ίδιο; Τι έχει αλλάξει;</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route4)">
+        <div class="stop-num">04</div>
+        <div class="stop-name">Μπαράγκες Οδού Αμύντα</div>
+      </div>
+      <div class="stop-body">
+        <p>Για δεκαετίες εδώ υπήρχαν τα «μπαράγκα» — μικρά, πρόχειρα καταστήματα μικροτεχνιτών και παραδοσιακά καφενεία. Ένα κομμάτι της λαϊκής καθημερινότητας της Φλώρινας.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Υπάρχουν σήμερα παλιά καφενεία ή μικρά μαγαζιά στη Φλώρινα; Πώς αισθάνεσαι όταν μπαίνεις σε ένα παλιό καφενείο;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Φωτογράφισε ένα παλιό κατάστημα ή καφενείο. Γράψε τη «ζωή» του: πότε άνοιξε, ποιοι το επισκέπτονταν, τι άλλαξε.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ROUTE 5 -->
+<section class="route-section" id="route5">
+  <div class="route-header" style="border-color:var(--route5); color:var(--route5)">
+    <div class="route-number" style="color:var(--route5)">05</div>
+    <div class="route-title-block">
+      <div class="route-label" style="color:var(--route5)">Διαδρομή 5 · Τέχνη και Κινηματογράφος</div>
+      <h2 style="color:var(--route5)">Στα στέκια των καλλιτεχνών</h2>
+    </div>
+  </div>
+  <div class="route-intro" style="border-color:var(--route5)">
+    Η Φλώρινα είναι πόλη με έντονη καλλιτεχνική ταυτότητα. Ο σκηνοθέτης Θεόδωρος Αγγελόπουλος την αγάπησε και τη γύρισε σε ταινία. Ας ανακαλύψουμε τα στέκια των καλλιτεχνών.
+  </div>
+  <img src="img_angelopoulos.webp" alt="Ο Θεόδωρος Αγγελόπουλος σε γύρισμα" class="route-image">
+  <p class="route-image-caption">Ο Θεόδωρος Αγγελόπουλος σε γύρισμα — η Φλώρινα υπήρξε σκηνικό πολλών ταινιών του</p>
+
+  <div class="stops-list">
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route5)">
+        <div class="stop-num">01</div>
+        <div class="stop-name">Ξενοδοχείο Διεθνές</div>
+      </div>
+      <div class="stop-body">
+        <p>Χτίστηκε το 1924 από τους αδελφούς Σίμου. Το καφενείο του ήταν το «δεύτερο σπίτι» του Θεόδωρου Αγγελόπουλου. Εδώ γυρίστηκαν σκηνές από τις ταινίες του — ένα κτίριο με πολλές ζωές.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Φαντάσου ένα κινηματογραφικό πλάνο από αυτό το κτίριο. Τι θα έδειχνε; Ποιοι άνθρωποι θα ήταν μέσα;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή — Το δικό μου πλάνο</div>
+          <p>Τράβηξε μια φωτογραφία του Διεθνούς σαν να είσαι σκηνοθέτης. Δώσε τίτλο στη «σκηνή» σου.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route5)">
+        <div class="stop-num">02</div>
+        <div class="stop-name">Κινηματογράφος Πάνθεον</div>
+      </div>
+      <div class="stop-body">
+        <p>Ο ιστορικός κινηματογράφος της Φλώρινας — χώρος που για δεκαετίες μάζευε τους κατοίκους για να δουν ταινίες μαζί. Η κοινή εμπειρία του κινηματογράφου ένωνε ανθρώπους.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Πώς βλέπεις σήμερα ταινίες; Τι διαφορά κάνει το να βλέπεις μια ταινία μόνος ή μαζί με άλλους;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Φτιάξε μια αφίσα για μια φανταστική ταινία που διαδραματίζεται στη Φλώρινα. Ποια σημεία της πόλης θα εμφανίζονταν;</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route5)">
+        <div class="stop-num">03</div>
+        <div class="stop-name">Σύλλογος Φιλοπρόοδων «Αριστοτέλης»</div>
+      </div>
+      <div class="stop-body">
+        <p>Ο παλαιότερος πολιτιστικός σύλλογος της Φλώρινας, στεγασμένος στην Οικία Μπουφλή. Εδώ γίνονταν χορωδιακές και θεατρικές παραστάσεις που διαμόρφωναν την πολιτιστική ζωή της πόλης.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Τι ρόλο παίζουν οι πολιτιστικοί σύλλογοι σε μια πόλη; Γιατί είναι σημαντικοί;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Σχεδίασε ένα πρόγραμμα εκδηλώσεων για τον σύλλογο. Ποιες δραστηριότητες θα πρότεινες;</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route5)">
+        <div class="stop-num">04</div>
+        <div class="stop-name">Μουσείο Σύγχρονης Τέχνης Φλώρινας</div>
+      </div>
+      <div class="stop-body">
+        <p>Η Φλώρινα έχει το δικό της Μουσείο Σύγχρονης Τέχνης. Εδώ εκτίθενται έργα τοπικών και άλλων καλλιτεχνών. Η τέχνη βοηθά να «διαβάσουμε» την πόλη με διαφορετικό τρόπο.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Κοίτα ένα έργο τέχνης στο Μουσείο. Τι σου λέει για τη Φλώρινα; Τι συναισθήματα σου προκαλεί;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή — Το δικό μου βίντεο</div>
+          <p>Γύρισε ένα βίντεο 30 δευτερολέπτων με τίτλο «Η Φλώρινα που βλέπω εγώ». Επίλεξε ένα σημείο που σου αρέσει και εξήγησε γιατί.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route5)">
+        <div class="stop-num">05</div>
+        <div class="stop-name">Πινακοθήκη Καλλιτεχνών Φλώρινας</div>
+      </div>
+      <div class="stop-body">
+        <p>Η Φλώρινα έχει γεννήσει σημαντικούς ζωγράφους. Η Πινακοθήκη φιλοξενεί έργα τοπικών καλλιτεχνών που αποτύπωσαν την «ομίχλη» και το φως του βορρά.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Πώς απεικονίζεται η Φλώρινα στους πίνακες; Ποια στοιχεία επιλέγουν να ζωγραφίσουν οι καλλιτέχνες;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Ζωγράφισε ή φωτογράφισε ένα σημείο της Φλώρινας που σου αρέσει. Αυτή είναι η δική σου «Φλώρινα».</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ROUTE 6 -->
+<section class="route-section" id="route6">
+  <div class="route-header" style="border-color:var(--route6); color:var(--route6)">
+    <div class="route-number" style="color:var(--route6)">06</div>
+    <div class="route-title-block">
+      <div class="route-label" style="color:var(--route6)">Διαδρομή 6 · Άυλη Κληρονομιά</div>
+      <h2 style="color:var(--route6)">Ιστορίες της Φωτιάς</h2>
+    </div>
+  </div>
+  <div class="route-intro" style="border-color:var(--route6)">
+    Κάθε χρόνο, τη νύχτα της 23ης προς 24η Δεκεμβρίου, η Φλώρινα ανάβει φωτιές. Ένα έθιμο που ζει εδώ και αιώνες — η ιστορία δεν βρίσκεται μόνο στα κτίρια.
+  </div>
+  <img src="img_foties.jpg" alt="Φωτιές Φλώρινας" class="route-image">
+  <p class="route-image-caption">Οι Φωτιές της Φλώρινας — κάθε χρόνο εκατοντάδες κάτοικοι μαζεύονται δίπλα στον Σακουλέβα</p>
+
+  <div class="stops-list">
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route6)">
+        <div class="stop-num">01</div>
+        <div class="stop-name">Πλατεία Ηρώων — Κεντρική Φωτιά</div>
+      </div>
+      <div class="stop-body">
+        <p>Η Πλατεία Ηρώων είναι το κεντρικό σημείο των Φωτιών. Εδώ μαζεύονται εκατοντάδες άνθρωποι κάθε χρόνο. Χάλκινες μπάντες παίζουν, οι φωτιές ανάβουν, η πόλη γίνεται μια.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Τι ενώνει τους ανθρώπους γύρω από μια φωτιά; Γιατί νομίζεις ότι αυτό το έθιμο συνεχίζεται εδώ και τόσα χρόνια;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Μίλα με έναν παππού ή μια γιαγιά σου για τις Φωτιές. Πώς ήταν όταν ήταν παιδί; Τι άλλαξε; Ηχογράφησε τη συνέντευξη.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route6)">
+        <div class="stop-num">02</div>
+        <div class="stop-name">Τσεκούρι Μαχαλάς</div>
+      </div>
+      <div class="stop-body">
+        <p>Κάθε γειτονιά (μαχαλάς) ανάβει τη δική της φωτιά. Υπάρχει μάλιστα ανταγωνισμός — ποιος μαχαλάς θα ανάψει την πιο μεγάλη φωτιά. Τα παιδιά μαζεύουν ξύλα (τσέδρες) για μήνες.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Γιατί νομίζεις ότι κάθε γειτονιά θέλει να έχει τη δική της φωτιά; Τι σημαίνει αυτό για την ταυτότητα της γειτονιάς;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή — Η Φωτιά της Γειτονιάς μου</div>
+          <p>Σχεδίασε έναν χάρτη της γειτονιάς σου με τη θέση της φωτιάς. Γράψε πώς προετοιμάζεται — ποιοι συμμετέχουν, τι χρειάζεται.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route6)">
+        <div class="stop-num">03</div>
+        <div class="stop-name">Χαμάμ — Ιστορική Συνέχεια</div>
+      </div>
+      <div class="stop-body">
+        <p>Οι Φωτιές ανάβουν και σε ιστορικά σημεία της πόλης, όπως κοντά στο παλιό Χαμάμ. Έτσι το έθιμο «συνομιλεί» με την ιστορία — το παρόν συναντά το παρελθόν.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Τι σημαίνει να ανάβεις μια φωτιά σε ένα ιστορικό μέρος; Αλλάζει κάτι στο νόημα του εθίμου;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Φτιάξε έναν «χάρτη των Φωτιών» της Φλώρινας. Σημείωσε όλα τα σημεία όπου ανάβουν φωτιές κάθε χρόνο.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route6)">
+        <div class="stop-num">04</div>
+        <div class="stop-name">Σύλλογος «Αριστοτέλης» — Κάλαντα</div>
+      </div>
+      <div class="stop-body">
+        <p>Ο Σύλλογος «Αριστοτέλης» διατηρεί τα παραδοσιακά κάλαντα (κόλαντα) της Φλώρινας. Η μουσική είναι ένα άλλο είδος άυλης κληρονομιάς — περνά από γενιά σε γενιά μέσα από το τραγούδι.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Ξέρεις κάποιο παραδοσιακό τραγούδι ή κάλαντα από τη Φλώρινα; Πού το έμαθες;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή — Ψηφιακό Αρχείο</div>
+          <p>Ηχογράφησε έναν ηλικιωμένο κάτοικο να τραγουδά ένα παραδοσιακό κάλαντο. Αυτή είναι η δική σου συμβολή στη διατήρηση της άυλης κληρονομιάς.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ROUTE 7 -->
+<section class="route-section" id="route7">
+  <div class="route-header" style="border-color:var(--route7); color:var(--route7)">
+    <div class="route-number" style="color:var(--route7)">07</div>
+    <div class="route-title-block">
+      <div class="route-label" style="color:var(--route7)">Διαδρομή 7 · Γαστρονομία</div>
+      <h2 style="color:var(--route7)">Γεύσεις της Φλώρινας</h2>
+    </div>
+  </div>
+  <div class="route-intro" style="border-color:var(--route7)">
+    Η ιστορία κρύβεται και στις γεύσεις. Η φημισμένη πιπεριά Φλώρινας, τα παραδοσιακά γλυκά, τα καφενεία — ας εξερευνήσουμε τη γαστρονομική παράδοση της πόλης.
+  </div>
+  <img src="img_glyka.png" alt="Παρασκευή γλυκών κουταλιού Φλώρινας" class="route-image">
+  <p class="route-image-caption">Παρασκευή γλυκών κουταλιού — παραδοσιακή τέχνη της Φλώρινας (πηγή: florinapast.gr)</p>
+
+  <div class="stops-list">
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route7)">
+        <div class="stop-num">01</div>
+        <div class="stop-name">Ζαχαροπλαστείο Ολύμπιον</div>
+      </div>
+      <div class="stop-body">
+        <p>Ένα από τα παλαιότερα ζαχαροπλαστεία της Φλώρινας. Οι γεύσεις που παρασκευάζονται εδώ μεταφέρουν την ιστορία της πόλης — παλιές συνταγές που περνούν από γενιά σε γενιά.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Ποιο γλυκό συνδέεις με τη Φλώρινα; Πού το έμαθες να το φτιάχνεις ή να το τρως;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Ρώτα τον ιδιοκτήτη για την ιστορία του μαγαζιού. Πότε άνοιξε; Ποιες ήταν οι πιο δημοφιλείς συνταγές παλαιότερα;</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route7)">
+        <div class="stop-num">02</div>
+        <div class="stop-name">Ξενοδοχείο Διεθνές — Καφενείο</div>
+      </div>
+      <div class="stop-body">
+        <p>Το καφενείο του Διεθνούς ήταν χώρος κοινωνικής συνάντησης. Εδώ πίνανε καφέ, έπαιζαν τάβλι, συζητούσαν — και ο Αγγελόπουλος παρατηρούσε και εμπνεόταν.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Τι ρόλο παίζει ένα καφενείο στη ζωή μιας πόλης; Είναι μόνο για καφέ ή κάτι παραπάνω;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Κάθισε για λίγο στο καφενείο και παρατήρησε. Ποιοι άνθρωποι είναι εκεί; Τι κάνουν; Γράψε μια μικρή περιγραφή.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route7)">
+        <div class="stop-num">03</div>
+        <div class="stop-name">Καφενείο Νάσος</div>
+      </div>
+      <div class="stop-body">
+        <p>Ένα παραδοσιακό καφενείο όπου οι παλαιότεροι κάτοικοι μοιράζονται αναμνήσεις και παλιές συνταγές. Εδώ η προφορική παράδοση ζει — οι γεύσεις μεταδίδονται από στόμα σε στόμα.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Έχεις μια παλιά συνταγή που σου έμαθε ο παππούς ή η γιαγιά σου; Τι σημαίνει αυτή η συνταγή για την οικογένειά σου;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Ρώτα τρεις ηλικιωμένους κατοίκους για μια αγαπημένη τους συνταγή και κατέγραψέ τη.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route7)">
+        <div class="stop-num">04</div>
+        <div class="stop-name">Φούρνος Μπούτζιου</div>
+      </div>
+      <div class="stop-body">
+        <p>Ο παραδοσιακός φούρνος — εδώ ψήνεται ο άρτος με παλιά τεχνική. Τα «κολατσίνια» (εορταστικά αρτοσκευάσματα) συνδέονται με γιορτές και παραδόσεις της Φλώρινας.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Πώς ταξιδεύουν τα υλικά από τη φλωρινιώτικη γη στον φούρνο και μετά στο τραπέζι σου; Σκέψου την αλυσίδα.</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή</div>
+          <p>Φωτογράφισε παλιά εργαλεία του φούρνου. Γράψε μια «ιστορία» για ένα από αυτά: ποιος το χρησιμοποιούσε, πότε, για τι.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-header" style="background:var(--route7)">
+        <div class="stop-num">05</div>
+        <div class="stop-name">Γλυκά Βεϊκού</div>
+      </div>
+      <div class="stop-body">
+        <p>Τα φημισμένα γλυκά του κουταλιού και οι μαρμελάδες από πρώτες ύλες της φλωρινιώτικης γης. Η πιπεριά Φλώρινας, τα κάστανα, τα βόσκολα — τοπικά προϊόντα που αφηγούνται την ιστορία του τόπου.</p>
+        <div class="question-box">
+          <div class="q-label">Ερώτηση Παρατήρησης</div>
+          <p>Ποια τοπικά προϊόντα της Φλώρινας γνωρίζεις; Πώς συνδέονται με τη γεωγραφία και το κλίμα της περιοχής;</p>
+        </div>
+        <div class="mission-box">
+          <div class="m-label">Αποστολή — Ψηφιακός Τσελεμεντές</div>
+          <p>Φτιάξε τον «Ψηφιακό Τσελεμεντέ της Φλώρινας»: συλλογή παραδοσιακών συνταγών με ιστορία — από πού έρχεται η κάθε συνταγή, σε ποιες περιστάσεις μαγειρευόταν, ποια υλικά είναι τοπικά.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Η Φλώρινα σε 7 Διαδρομές</strong> · Ψηφιακός Οδηγός Εξερεύνησης για μαθητές Δημοτικού</p>
+  <p>Παλικρούση Ηλιάνα · Πτυχιακή Εργασία · Παιδαγωγικό Τμήμα Δημοτικής Εκπαίδευσης · Πανεπιστήμιο Δυτικής Μακεδονίας · 2026</p>
+  <p>Επιβλέπουσα: Γκόλια Παρασκευή · Β' Βαθμολογητής: Κασκαμανίδης Ιωάννης</p>
+</footer>
+
+</body>
+</html>
